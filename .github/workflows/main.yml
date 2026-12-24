@@ -1,0 +1,22 @@
+
+      - name: Verify Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DIR="${{ steps.project.outputs.dir }}"
+          cd "$DIR"
+
+          ./gradlew --version
+
+      - name: Build APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DIR="${{ steps.project.outputs.dir }}"
+          cd "$DIR"
+
+          ./gradlew clean assembleDebug \
+            --no-daemon \
+            --stacktrace
